@@ -8,7 +8,6 @@
     android:layoutDirection="ltr"
     android:padding="12dp">
 
-    <!-- آیکون سکه یا پرچم در بالا-راست -->
     <ImageView
         android:id="@+id/iconimg"
         android:layout_width="40dp"
@@ -17,7 +16,6 @@
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/gold" />
 
-    <!-- نام طلا یا ارز چسبیده به سمت چپِ آیکون -->
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -55,7 +53,6 @@
 
     </LinearLayout>
 
-    <!-- کلمه تومان (TextView جداگانه در سمت چپ) -->
     <TextView
         android:id="@+id/txtUnit"
         android:layout_width="wrap_content"
@@ -67,7 +64,6 @@
         app:layout_constraintBottom_toTopOf="@+id/txtPercent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- عدد قیمت چسبیده به سمت راستِ کلمه تومان -->
     <TextView
         android:id="@+id/priceGold"
         android:layout_width="wrap_content"
@@ -80,7 +76,6 @@
         app:layout_constraintBaseline_toBaselineOf="@+id/txtUnit"
         app:layout_constraintStart_toEndOf="@+id/txtUnit" />
 
-    <!-- درصد تغییر زیر قیمت در سمت چپ -->
     <TextView
         android:id="@+id/txtPercent"
         android:layout_width="wrap_content"

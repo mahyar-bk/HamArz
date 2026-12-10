@@ -6,7 +6,6 @@
     android:background="@drawable/bg_glass_widget"
     android:padding="10dp">
 
-    <!-- Header: Icon, Refresh button, Title & Symbol -->
     <RelativeLayout
         android:id="@+id/header_container"
         android:layout_width="match_parent"
@@ -65,7 +64,6 @@
         </LinearLayout>
     </RelativeLayout>
 
-    <!-- Divider line -->
     <ImageView
         android:id="@+id/divider"
         android:layout_width="match_parent"
@@ -76,7 +74,6 @@
         android:background="#20FFFFFF"
         android:contentDescription="خط جداکننده" />
 
-    <!-- Price Section -->
     <LinearLayout
         android:id="@+id/price_container"
         android:layout_width="match_parent"
@@ -120,7 +117,6 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Last update timestamp -->
     <TextView
         android:id="@+id/txt_widget_updated"
         android:layout_width="wrap_content"

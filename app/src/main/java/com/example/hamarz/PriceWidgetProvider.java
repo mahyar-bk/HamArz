@@ -80,7 +80,6 @@ public class PriceWidgetProvider extends AppWidgetProvider {
             views.setTextViewText(R.id.txt_widget_symbol, savedSymbol);
         }
 
-        // 1. کلیک روی دکمه بروزرسانی
         Intent refreshIntent = new Intent(context, PriceWidgetProvider.class);
         refreshIntent.setAction(ACTION_REFRESH_WIDGET);
         refreshIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);
@@ -93,7 +92,6 @@ public class PriceWidgetProvider extends AppWidgetProvider {
         );
         views.setOnClickPendingIntent(R.id.btn_widget_refresh, refreshPendingIntent);
 
-        // 2. کلیک روی بدنه ویجت برای باز کردن اپلیکیشن
         Intent launchIntent = new Intent(context, MainActivity.class);
         PendingIntent launchPendingIntent = PendingIntent.getActivity(
                 context,
@@ -103,7 +101,6 @@ public class PriceWidgetProvider extends AppWidgetProvider {
         );
         views.setOnClickPendingIntent(R.id.widget_root, launchPendingIntent);
 
-        // 3. بروزرسانی سریع اولیه از حافظه کش (در صورت وجود)
         PriceResponse cachedResponse = PriceCache.getResponse(context);
         if (cachedResponse != null) {
             bindWidgetWithResponse(context, views, appWidgetManager, appWidgetId, savedSymbol, savedName, cachedResponse);
@@ -111,7 +108,6 @@ public class PriceWidgetProvider extends AppWidgetProvider {
             appWidgetManager.updateAppWidget(appWidgetId, views);
         }
 
-        // 4. دریافت اطلاعات جدید از سرور (پروتوباف)
         ApiRepository.getInstance().getData(context, new Request() {
             @Override
             public void onSuccess(PriceResponse response) {
@@ -145,7 +141,6 @@ public class PriceWidgetProvider extends AppWidgetProvider {
 
         PriceItem targetItem = null;
 
-        // جستجو بر اساس نماد (symbol)
         if (!savedSymbol.isEmpty()) {
             for (PriceItem item : allItems) {
                 if (item.getSymbol() != null && item.getSymbol().equalsIgnoreCase(savedSymbol)) {
@@ -155,7 +150,6 @@ public class PriceWidgetProvider extends AppWidgetProvider {
             }
         }
 
-        // جستجو بر اساس نام (name)
         if (targetItem == null && !savedName.isEmpty()) {
             for (PriceItem item : allItems) {
                 if (item.getName() != null && item.getName().equalsIgnoreCase(savedName)) {
@@ -165,7 +159,6 @@ public class PriceWidgetProvider extends AppWidgetProvider {
             }
         }
 
-        // در صورت عدم یافتن، استفاده از اولین آیتم موجود
         if (targetItem == null && !allItems.isEmpty()) {
             targetItem = allItems.get(0);
         }
@@ -186,7 +179,6 @@ public class PriceWidgetProvider extends AppWidgetProvider {
         views.setTextViewText(R.id.txt_widget_title, name);
         views.setTextViewText(R.id.txt_widget_symbol, item.getSymbol() != null ? item.getSymbol() : "");
 
-        // قیمت
         String rawPrice = item.getPrice();
         String formattedPrice = "0";
         if (rawPrice != null && !rawPrice.isEmpty()) {
@@ -201,28 +193,25 @@ public class PriceWidgetProvider extends AppWidgetProvider {
         int unit = item.isPricedInUsDollars() ? R.string.price_currency_usd : R.string.price_currency_irt;
         views.setTextViewText(R.id.txt_widget_unit, context.getText(unit));
 
-        // درصد تغییرات
         double changePercent = item.getChangePercent();
         String percentText;
         int percentColor;
         if (changePercent > 0) {
             percentText = String.format(Locale.US, "+%.2f%% ▲", changePercent);
-            percentColor = Color.parseColor("#2ECC71"); // سبز
+            percentColor = Color.parseColor("#2ECC71");
         } else if (changePercent < 0) {
             percentText = String.format(Locale.US, "%.2f%% ▼", changePercent);
-            percentColor = Color.parseColor("#E74C3C"); // قرمز
+            percentColor = Color.parseColor("#E74C3C");
         } else {
             percentText = String.format(Locale.US, "%.2f%%", changePercent);
-            percentColor = Color.parseColor("#B0BEC5"); // خاکستری
+            percentColor = Color.parseColor("#B0BEC5");
         }
         views.setTextViewText(R.id.txt_widget_percent, percentText);
         views.setTextColor(R.id.txt_widget_percent, percentColor);
 
-        // آیکون
         int iconResId = getItemIcon(item);
         views.setImageViewResource(R.id.img_widget_icon, iconResId);
 
-        // زمان بروزرسانی
         StringBuilder timeBuilder = new StringBuilder("آخرین بروزرسانی: ");
         if (time != null && !time.isEmpty()) {
             timeBuilder.append(time);

@@ -35,7 +35,6 @@ public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
     private RecyclerMainadapter adapter;
 
-    // لیست‌ها را نگه می‌داریم تا با کلیک روی تب‌ها دوباره از اینترنت درخواست نزنیم
     private List<PriceItem> goldList = new ArrayList<>();
     private List<PriceItem> cryptoList = new ArrayList<>();
     private boolean isGoldTabSelected = true;
@@ -61,37 +60,29 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        // 1. راه‌اندازی RecyclerView
         adapter = new RecyclerMainadapter();
 
         GridLayoutManager gridLayoutManager = new GridLayoutManager(this, 2);
         binding.recyclerView.setLayoutManager(gridLayoutManager);
         binding.recyclerView.setAdapter(adapter);
 
-        // 2. پیاده‌سازی ژست کشیدن دست (Swipe) به چپ و راست
         setupSwipeGesture();
 
         binding.btnRefresh.setOnClickListener(v -> {
-            // چرخش ۳۶۰ درجه آیکون هنگام کلیک
             v.animate().rotationBy(360f).setDuration(600).start();
 
-            // دریافت مجدد تاریخ، ساعت و لیست قیمت‌ها از سرور
             getPricesData(true);
         });
 
-        // 3. بارگذاری اولیه از حافظه کش (سریع بدون معطلی)
         PriceResponse cachedResponse = PriceCache.getResponse(this);
         if (cachedResponse != null) {
             displayPrices(cachedResponse);
         }
 
-        // 4. دریافت قیمت‌های جدید از سرور
         getPricesData(false);
 
-        // 5. کلیک روی تب طلا
         binding.txtGold.setOnClickListener(v -> selectGoldTab());
 
-        // 6. کلیک روی تب ارز / کریپتو
         binding.txtArz.setOnClickListener(v -> selectArzTab());
     }
 
@@ -133,10 +124,8 @@ public class MainActivity extends AppCompatActivity {
                         Math.abs(diffX) > SWIPE_THRESHOLD &&
                         Math.abs(velocityX) > SWIPE_VELOCITY_THRESHOLD) {
                     if (diffX < 0) {
-                        // کشیدن دست به سمت چپ -> رفتن به تب طلا
                         selectGoldTab();
                     } else {
-                        // کشیدن دست به سمت راست -> رفتن به تب ارز
                         selectArzTab();
                     }
                     return true;
@@ -168,7 +157,6 @@ public class MainActivity extends AppCompatActivity {
     private void displayPrices(PriceResponse response) {
         if (response == null) return;
 
-        // بروزرسانی تاریخ و ساعت
         String dateStr = response.getDate();
         String timeStr = response.getTime();
         StringBuilder updateText = new StringBuilder();
@@ -191,7 +179,6 @@ public class MainActivity extends AppCompatActivity {
             cryptoList = response.getCryptoItems();
         }
 
-        // نمایش بر اساس تب فعال
         if (isGoldTabSelected) {
             adapter.setGoldList(goldList);
         } else {

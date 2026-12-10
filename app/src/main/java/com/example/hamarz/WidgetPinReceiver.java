@@ -23,10 +23,8 @@ public class WidgetPinReceiver extends BroadcastReceiver {
             String name = intent.getStringExtra(EXTRA_ITEM_NAME);
 
             if (appWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
-                // ذخیره‌سازی نماد و عنوان در SharedPreferences
                 PriceWidgetProvider.saveWidgetPref(context, appWidgetId, symbol, name);
 
-                // بروزرسانی آنی ویجت ایجاد شده
                 AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(context);
                 PriceWidgetProvider.updateAppWidget(context, appWidgetManager, appWidgetId);
 

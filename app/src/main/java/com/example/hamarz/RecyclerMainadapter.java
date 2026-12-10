@@ -54,7 +54,6 @@ public class RecyclerMainadapter extends RecyclerView.Adapter<RecyclerMainadapte
 
         @SuppressLint("SetTextI18n")
         public void setData(PriceItem item) {
-            // 1. نام یا عنوان آیتم
             String name = item.getName();
             String symbol = item.getSymbol();
             symbol = symbol == null ? "" : symbol.trim();
@@ -68,7 +67,6 @@ public class RecyclerMainadapter extends RecyclerView.Adapter<RecyclerMainadapte
 
             binding.txtUnit.setText(item.isPricedInUsDollars()
                     ? R.string.price_currency_usd : R.string.price_currency_irt);
-            // 2. قیمت (در صورت عددی بودن، به همراه کاما نمایش داده می‌شود)
             String rawPrice = item.getPrice();
             if (rawPrice != null && !rawPrice.isEmpty()) {
                 try {
@@ -81,20 +79,18 @@ public class RecyclerMainadapter extends RecyclerView.Adapter<RecyclerMainadapte
                 binding.priceGold.setText("0");
             }
 
-            // 4. درصد تغییرات
             double changePercent = item.getChangePercent();
             if (changePercent > 0) {
                 binding.txtPercent.setText(String.format(Locale.US, "+%.2f%% ▲", changePercent));
-                binding.txtPercent.setTextColor(Color.parseColor("#2ECC71")); // سبز
+                binding.txtPercent.setTextColor(Color.parseColor("#2ECC71"));
             } else if (changePercent < 0) {
                 binding.txtPercent.setText(String.format(Locale.US, "%.2f%% ▼", changePercent));
-                binding.txtPercent.setTextColor(Color.parseColor("#E74C3C")); // قرمز
+                binding.txtPercent.setTextColor(Color.parseColor("#E74C3C"));
             } else {
                 binding.txtPercent.setText(String.format(Locale.US, "%.2f%%", changePercent));
-                binding.txtPercent.setTextColor(Color.parseColor("#B0BEC5")); // خاکستری
+                binding.txtPercent.setTextColor(Color.parseColor("#B0BEC5"));
             }
 
-            // 5. انتخاب آیکون مناسب
             binding.iconimg.setImageResource(PriceWidgetProvider.getItemIcon(item));
         }
     }

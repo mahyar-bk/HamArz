@@ -16,7 +16,6 @@
             android:exported="true"
             android:windowSoftInputMode="adjustResize"/>
 
-
         <activity
             android:name=".SpScreen"
             android:exported="true"
@@ -28,7 +27,6 @@
             </intent-filter>
         </activity>
 
-        <!-- Price Widget Provider -->
         <receiver
             android:name=".PriceWidgetProvider"
             android:exported="true"
@@ -43,7 +41,6 @@
                 android:resource="@xml/price_widget_info" />
         </receiver>
 
-        <!-- Pin Widget Confirmation Broadcast Receiver -->
         <receiver
             android:name=".WidgetPinReceiver"
             android:exported="false">
