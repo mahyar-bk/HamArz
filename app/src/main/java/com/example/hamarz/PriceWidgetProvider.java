@@ -231,7 +231,7 @@ public class PriceWidgetProvider extends AppWidgetProvider {
 
     public static int getItemIcon(PriceItem item) {
         if (item == null) return R.drawable.gold;
-        String symbol = item.getSymbol() != null ? item.getSymbol().toLowerCase() : "";
+        String symbol = item.getSymbol() != null ? item.getSymbol().trim().toLowerCase(Locale.ROOT) : "";
         String name = item.getName() != null ? item.getName().toLowerCase() : "";
 
         if (name.equals("دلار آمریکا")) {
@@ -250,12 +250,66 @@ public class PriceWidgetProvider extends AppWidgetProvider {
             return R.drawable.om;
         }else if(name.equals("یوان چین")) {
             return R.drawable.ch;
-        }else if(name.equals("ترون")) {
+        } else if (symbol.equals("trx") || name.equals("ترون")) {
             return R.drawable.tron;
-        }else if(name.equals("تتر")) {
+        } else if (symbol.equals("usdt") || name.equals("تتر")) {
             return R.drawable.usdt;
-        }else if(name.contains("گرام")) {
+        } else if (symbol.equals("ton") || name.contains("گرام")) {
             return R.drawable.ton;
+        } else if (symbol.equals("btc")) {
+            return R.drawable.coin_btc;
+        } else if (symbol.equals("eth")) {
+            return R.drawable.coin_eth;
+        } else if (symbol.equals("bnb")) {
+            return R.drawable.coin_bnb;
+        } else if (symbol.equals("xrp")) {
+            return R.drawable.coin_xrp;
+        } else if (symbol.equals("sol")) {
+            return R.drawable.coin_sol;
+        } else if (symbol.equals("doge")) {
+            return R.drawable.coin_doge;
+        } else if (symbol.equals("ada")) {
+            return R.drawable.coin_ada;
+        } else if (symbol.equals("icp")) {
+            return R.drawable.coin_icp;
+        } else if (symbol.equals("avax")) {
+            return R.drawable.coin_avax;
+        } else if (symbol.equals("dot")) {
+            return R.drawable.coin_dot;
+        } else if (symbol.equals("link")) {
+            return R.drawable.coin_link;
+        } else if (symbol.equals("ltc")) {
+            return R.drawable.coin_ltc;
+        } else if (symbol.equals("bch")) {
+            return R.drawable.coin_bch;
+        } else if (symbol.equals("shib")) {
+            return R.drawable.coin_shib;
+        } else if (symbol.equals("uni")) {
+            return R.drawable.coin_uni;
+        } else if (symbol.equals("etc")) {
+            return R.drawable.coin_etc;
+        } else if (symbol.equals("xlm")) {
+            return R.drawable.coin_xlm;
+        } else if (symbol.equals("near")) {
+            return R.drawable.coin_near;
+        } else if (symbol.equals("sui")) {
+            return R.drawable.coin_sui;
+        } else if (symbol.equals("hbar")) {
+            return R.drawable.coin_hbar;
+        } else if (symbol.equals("xmr")) {
+            return R.drawable.coin_xmr;
+        } else if (symbol.equals("fil")) {
+            return R.drawable.coin_fil;
+        } else if (symbol.equals("atom")) {
+            return R.drawable.coin_atom;
+        } else if (symbol.equals("aave")) {
+            return R.drawable.coin_aave;
+        } else if (symbol.equals("pepe")) {
+            return R.drawable.coin_pepe;
+        } else if (symbol.equals("arb")) {
+            return R.drawable.coin_arb;
+        } else if (symbol.equals("pol")) {
+            return R.drawable.coin_pol;
         }
 
         return R.drawable.gold;
