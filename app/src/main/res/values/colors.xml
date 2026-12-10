@@ -7,4 +7,6 @@
     <color name="back_blue">#141a1c</color>
     <color name="back_gray">#808080</color>
 
+    <color name="splash_background">#050B0F</color>
+    <color name="splash_background_transparent">#00050B0F</color>
 </resources>
