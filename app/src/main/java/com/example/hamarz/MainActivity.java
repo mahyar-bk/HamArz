@@ -74,16 +74,20 @@ public class MainActivity extends AppCompatActivity {
             getPricesData(true);
         });
 
-        PriceResponse cachedResponse = PriceCache.getResponse(this);
-        if (cachedResponse != null) {
-            displayPrices(cachedResponse);
-        }
-
-        getPricesData(false);
-
         binding.txtGold.setOnClickListener(v -> selectGoldTab());
 
         binding.txtArz.setOnClickListener(v -> selectArzTab());
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        PriceResponse cachedResponse = PriceCache.getResponse(this);
+        if (cachedResponse != null) {
+            displayPrices(cachedResponse);
+            PriceWidgetProvider.updateAllWidgets(this, cachedResponse);
+        }
+        getPricesData(false);
     }
 
     private void selectGoldTab() {
@@ -200,6 +204,7 @@ public class MainActivity extends AppCompatActivity {
             public void onSuccess(PriceResponse response) {
                 if (isFinishing() || isDestroyed()) return;
                 displayPrices(response);
+                PriceWidgetProvider.updateAllWidgets(getApplicationContext(), response);
                 finishPriceRequest(true);
             }
 

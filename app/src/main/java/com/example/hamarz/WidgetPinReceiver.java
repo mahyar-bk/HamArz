@@ -26,7 +26,7 @@ public class WidgetPinReceiver extends BroadcastReceiver {
                 PriceWidgetProvider.saveWidgetPref(context, appWidgetId, symbol, name);
 
                 AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(context);
-                PriceWidgetProvider.updateAppWidget(context, appWidgetManager, appWidgetId);
+                PriceWidgetProvider.refreshWidgets(context, appWidgetManager, new int[]{appWidgetId}, goAsync());
 
                 String displayName = (name != null && !name.isEmpty()) ? name : symbol;
                 Toast.makeText(context, "ویجت " + (displayName != null ? displayName : "") + " با موفقیت اضافه شد", Toast.LENGTH_SHORT).show();
