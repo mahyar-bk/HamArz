@@ -46,7 +46,7 @@
         <!-- Pin Widget Confirmation Broadcast Receiver -->
         <receiver
             android:name=".WidgetPinReceiver"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
                 <action android:name="com.example.hamarz.ACTION_WIDGET_PINNED" />
             </intent-filter>

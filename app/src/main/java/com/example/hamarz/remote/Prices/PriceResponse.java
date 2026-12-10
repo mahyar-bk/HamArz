@@ -18,43 +18,28 @@ public class PriceResponse {
         return date;
     }
 
-    public void setDate(String date) {
-        this.date = date;
-    }
-
     public String getTime() {
         return time;
-    }
-
-    public void setTime(String time) {
-        this.time = time;
     }
 
     public List<PriceItem> getGoldItems() {
         return goldItems;
     }
 
-    public void setGoldItems(List<PriceItem> goldItems) {
-        this.goldItems = goldItems;
-    }
-
     public List<PriceItem> getCryptoItems() {
         return cryptoItems;
     }
 
-    public void setCryptoItems(List<PriceItem> cryptoItems) {
-        this.cryptoItems = cryptoItems;
-    }
-
-    public static PriceResponse parseFrom(byte[] data) throws IOException {
-        return parseFrom(CodedInputStream.newInstance(data));
+    public boolean hasPrices() {
+        return (goldItems != null && !goldItems.isEmpty())
+                || (cryptoItems != null && !cryptoItems.isEmpty());
     }
 
     public static PriceResponse parseFrom(InputStream input) throws IOException {
         return parseFrom(CodedInputStream.newInstance(input));
     }
 
-    public static PriceResponse parseFrom(CodedInputStream input) throws IOException {
+    private static PriceResponse parseFrom(CodedInputStream input) throws IOException {
         PriceResponse response = new PriceResponse();
         while (true) {
             int tag = input.readTag();

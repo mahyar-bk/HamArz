@@ -28,6 +28,8 @@ import com.example.hamarz.remote.Request;
 import java.util.ArrayList;
 import java.util.List;
 
+import retrofit2.Call;
+
 public class MainActivity extends AppCompatActivity {
 
     private ActivityMainBinding binding;
@@ -37,6 +39,8 @@ public class MainActivity extends AppCompatActivity {
     private List<PriceItem> goldList = new ArrayList<>();
     private List<PriceItem> cryptoList = new ArrayList<>();
     private boolean isGoldTabSelected = true;
+    private Call<PriceResponse> priceRequest;
+    private boolean refreshRequested;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -59,10 +63,6 @@ public class MainActivity extends AppCompatActivity {
 
         // 1. راه‌اندازی RecyclerView
         adapter = new RecyclerMainadapter();
-        adapter.setOnItemLongClickListener(item -> {
-            RecyclerMainadapter.showPinWidgetBottomSheet(MainActivity.this, item);
-            return true;
-        });
 
         GridLayoutManager gridLayoutManager = new GridLayoutManager(this, 2);
         binding.recyclerView.setLayoutManager(gridLayoutManager);
@@ -76,7 +76,7 @@ public class MainActivity extends AppCompatActivity {
             v.animate().rotationBy(360f).setDuration(600).start();
 
             // دریافت مجدد تاریخ، ساعت و لیست قیمت‌ها از سرور
-            getPricesData();
+            getPricesData(true);
         });
 
         // 3. بارگذاری اولیه از حافظه کش (سریع بدون معطلی)
@@ -86,7 +86,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         // 4. دریافت قیمت‌های جدید از سرور
-        getPricesData();
+        getPricesData(false);
 
         // 5. کلیک روی تب طلا
         binding.txtGold.setOnClickListener(v -> selectGoldTab());
@@ -199,27 +199,46 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void getPricesData() {
-        ApiRepository.getInstance().getData(this, new Request() {
-            @SuppressLint("SetTextI18n")
+    private void getPricesData(boolean manualRefresh) {
+        if (manualRefresh) {
+            refreshRequested = true;
+            binding.btnRefresh.setEnabled(false);
+        }
+        if (priceRequest != null) {
+            return;
+        }
+
+        priceRequest = ApiRepository.getInstance().getData(getApplicationContext(), new Request() {
             @Override
             public void onSuccess(PriceResponse response) {
+                if (isFinishing() || isDestroyed()) return;
                 displayPrices(response);
+                finishPriceRequest(true);
             }
 
             @Override
-            public void onNotSuccess(String message) {
-                if (goldList.isEmpty() && cryptoList.isEmpty()) {
-                    Toast.makeText(getApplicationContext(), message, Toast.LENGTH_SHORT).show();
-                }
-            }
-
-            @Override
-            public void onError(String error) {
-                if (goldList.isEmpty() && cryptoList.isEmpty()) {
-                    Toast.makeText(getApplicationContext(), "خطا در دریافت قیمت‌ها", Toast.LENGTH_SHORT).show();
-                }
+            public void onFailure() {
+                if (isFinishing() || isDestroyed()) return;
+                finishPriceRequest(false);
             }
         });
+    }
+
+    private void finishPriceRequest(boolean successful) {
+        priceRequest = null;
+        binding.btnRefresh.setEnabled(true);
+        if (refreshRequested || (!successful && goldList.isEmpty() && cryptoList.isEmpty())) {
+            int message = successful ? R.string.refresh_success : R.string.refresh_error;
+            Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+        }
+        refreshRequested = false;
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (priceRequest != null) {
+            priceRequest.cancel();
+        }
+        super.onDestroy();
     }
 }

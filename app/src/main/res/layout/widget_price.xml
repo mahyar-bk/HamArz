@@ -31,7 +31,7 @@
             android:background="@drawable/bg_refresh_circle"
             android:padding="5dp"
             android:src="@drawable/ic_refresh"
-            android:contentDescription="بروزرسانی" />
+            android:contentDescription="@string/refresh_label" />
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -104,7 +104,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
-                android:text="تومان"
+                android:text="@string/price_currency_irt"
                 android:textColor="#B0BEC5"
                 android:textSize="11sp" />
         </LinearLayout>

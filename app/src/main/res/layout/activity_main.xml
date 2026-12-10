@@ -38,7 +38,7 @@
         android:layout_width="54dp"
         android:layout_height="54dp"
         android:background="@drawable/bg_refresh_circle"
-        android:contentDescription="بروزرسانی"
+        android:contentDescription="@string/refresh_label"
         android:padding="12dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_refresh"

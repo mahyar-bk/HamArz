@@ -52,16 +52,22 @@ public class PriceWidgetProvider extends AppWidgetProvider {
         if (intent != null && ACTION_REFRESH_WIDGET.equals(intent.getAction())) {
             AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(context);
             int[] ids = appWidgetManager.getAppWidgetIds(new ComponentName(context, PriceWidgetProvider.class));
+            int requestedId = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,
+                    AppWidgetManager.INVALID_APPWIDGET_ID);
             for (int id : ids) {
-                updateAppWidget(context, appWidgetManager, id);
+                updateAppWidget(context, appWidgetManager, id, id == requestedId);
             }
-            Toast.makeText(context, "در حال بروزرسانی ویجت‌ها...", Toast.LENGTH_SHORT).show();
         } else {
             super.onReceive(context, intent);
         }
     }
 
     public static void updateAppWidget(Context context, AppWidgetManager appWidgetManager, int appWidgetId) {
+        updateAppWidget(context, appWidgetManager, appWidgetId, false);
+    }
+
+    private static void updateAppWidget(Context context, AppWidgetManager appWidgetManager,
+                                        int appWidgetId, boolean manualRefresh) {
         String savedSymbol = getWidgetSymbol(context, appWidgetId);
         String savedName = getWidgetName(context, appWidgetId);
 
@@ -100,7 +106,7 @@ public class PriceWidgetProvider extends AppWidgetProvider {
         // 3. بروزرسانی سریع اولیه از حافظه کش (در صورت وجود)
         PriceResponse cachedResponse = PriceCache.getResponse(context);
         if (cachedResponse != null) {
-            bindWidgetWithResponse(views, appWidgetManager, appWidgetId, savedSymbol, savedName, cachedResponse);
+            bindWidgetWithResponse(context, views, appWidgetManager, appWidgetId, savedSymbol, savedName, cachedResponse);
         } else {
             appWidgetManager.updateAppWidget(appWidgetId, views);
         }
@@ -109,27 +115,24 @@ public class PriceWidgetProvider extends AppWidgetProvider {
         ApiRepository.getInstance().getData(context, new Request() {
             @Override
             public void onSuccess(PriceResponse response) {
-                if (response == null) return;
-                bindWidgetWithResponse(views, appWidgetManager, appWidgetId, savedSymbol, savedName, response);
-            }
-
-            @Override
-            public void onNotSuccess(String message) {
-                if (cachedResponse == null) {
-                    appWidgetManager.updateAppWidget(appWidgetId, views);
+                boolean updated = bindWidgetWithResponse(context, views, appWidgetManager, appWidgetId,
+                        savedSymbol, savedName, response);
+                if (manualRefresh) {
+                    int message = updated ? R.string.refresh_success : R.string.refresh_error;
+                    Toast.makeText(context, message, Toast.LENGTH_SHORT).show();
                 }
             }
 
             @Override
-            public void onError(String error) {
-                if (cachedResponse == null) {
-                    appWidgetManager.updateAppWidget(appWidgetId, views);
+            public void onFailure() {
+                if (manualRefresh) {
+                    Toast.makeText(context, R.string.refresh_error, Toast.LENGTH_SHORT).show();
                 }
             }
         });
     }
 
-    private static boolean bindWidgetWithResponse(RemoteViews views, AppWidgetManager appWidgetManager, int appWidgetId, String savedSymbol, String savedName, PriceResponse response) {
+    private static boolean bindWidgetWithResponse(Context context, RemoteViews views, AppWidgetManager appWidgetManager, int appWidgetId, String savedSymbol, String savedName, PriceResponse response) {
         if (response == null) return false;
 
         List<PriceItem> allItems = new ArrayList<>();
@@ -168,14 +171,14 @@ public class PriceWidgetProvider extends AppWidgetProvider {
         }
 
         if (targetItem != null) {
-            bindWidgetData(views, targetItem, response.getTime(), response.getDate());
+            bindWidgetData(context, views, targetItem, response.getTime());
             appWidgetManager.updateAppWidget(appWidgetId, views);
             return true;
         }
         return false;
     }
 
-    private static void bindWidgetData(RemoteViews views, PriceItem item, String time, String date) {
+    private static void bindWidgetData(Context context, RemoteViews views, PriceItem item, String time) {
         String name = item.getName();
         if (name == null || name.isEmpty()) {
             name = item.getSymbol();
@@ -195,6 +198,8 @@ public class PriceWidgetProvider extends AppWidgetProvider {
             }
         }
         views.setTextViewText(R.id.txt_widget_price, formattedPrice);
+        int unit = item.isPricedInUsDollars() ? R.string.price_currency_usd : R.string.price_currency_irt;
+        views.setTextViewText(R.id.txt_widget_unit, context.getText(unit));
 
         // درصد تغییرات
         double changePercent = item.getChangePercent();
@@ -232,7 +237,8 @@ public class PriceWidgetProvider extends AppWidgetProvider {
     public static int getItemIcon(PriceItem item) {
         if (item == null) return R.drawable.gold;
         String symbol = item.getSymbol() != null ? item.getSymbol().trim().toLowerCase(Locale.ROOT) : "";
-        String name = item.getName() != null ? item.getName().toLowerCase() : "";
+        String name = item.getName();
+        name = name == null ? "" : name;
 
         if (symbol.equals("trx") || name.equals("ترون")) {
             return R.drawable.tron;

@@ -15,7 +15,7 @@ public class ApiRepository {
     private final ApiService apiService;
 
     private ApiRepository() {
-        apiService = RetrofitService.apiservice;
+        apiService = RetrofitService.API_SERVICE;
     }
 
     public static synchronized ApiRepository getInstance() {
@@ -25,32 +25,28 @@ public class ApiRepository {
         return instance;
     }
 
-    public ApiService getTimeApiService() {
-        return apiService;
-    }
-
-    public void getData(Context context, Request callback) {
-        apiService.getData().enqueue(new Callback<PriceResponse>() {
+    public Call<PriceResponse> getData(Context context, Request callback) {
+        Call<PriceResponse> request = apiService.getData();
+        request.enqueue(new Callback<PriceResponse>() {
             @Override
             public void onResponse(@NonNull Call<PriceResponse> call, @NonNull Response<PriceResponse> response) {
-                if (response.isSuccessful() && response.body() != null) {
-                    if (context != null) {
-                        PriceCache.saveResponse(context, response.body());
-                    }
-                    callback.onSuccess(response.body());
+                if (call.isCanceled()) return;
+                PriceResponse prices = response.body();
+                if (response.isSuccessful() && prices != null && prices.hasPrices()) {
+                    PriceCache.saveResponse(context, prices);
+                    callback.onSuccess(prices);
                 } else {
-                    callback.onNotSuccess("Failed with status code: " + response.code());
+                    callback.onFailure();
                 }
             }
 
             @Override
-            public void onFailure(@NonNull Call<PriceResponse> call, @NonNull Throwable t) {
-                callback.onError(t.getMessage() != null ? t.getMessage() : "Unknown error occurred");
+            public void onFailure(@NonNull Call<PriceResponse> call, @NonNull Throwable error) {
+                if (!call.isCanceled()) {
+                    callback.onFailure();
+                }
             }
         });
-    }
-
-    public void getData(Request callback) {
-        getData(null, callback);
+        return request;
     }
 }

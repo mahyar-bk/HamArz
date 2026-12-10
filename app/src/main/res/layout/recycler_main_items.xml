@@ -61,7 +61,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="4dp"
-        android:text="تومان"
+        android:text="@string/price_currency_irt"
         android:textColor="#B0BEC5"
         android:textSize="12sp"
         app:layout_constraintBottom_toTopOf="@+id/txtPercent"

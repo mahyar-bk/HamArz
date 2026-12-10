@@ -3,10 +3,15 @@
     <string name="img_splash">img_splash</string>
     <string name="matn_splash">قیمت طلا و ارز</string>
     <string name="matn_zirsplash">اخبار روز طلا و ارز</string>
-    <string name="date_string">در حال بارگزاری</string>
     <string name="hour">...</string>
     <string name="gold_price">قیمت طلا</string>
     <string name="arz_price">قیمت ارز</string>
     <string name="gold18">قیمت طلای 18 عیار</string>
     <string name="last_update_txt">آخرین بروزرسانی :</string>
+    <string name="refresh_label">به‌روزرسانی</string>
+    <string name="refresh_success">به‌روزرسانی موفق بود</string>
+    <string name="refresh_error">خطا در به‌روزرسانی قیمت‌ها</string>
+    <string name="price_currency_usd">دلار</string>
+    <string name="price_currency_irt">تومان</string>
+    <string name="price_with_currency">%1$s %2$s</string>
 </resources>

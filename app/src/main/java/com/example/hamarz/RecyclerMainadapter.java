@@ -23,20 +23,11 @@ import java.util.Locale;
 
 public class RecyclerMainadapter extends RecyclerView.Adapter<RecyclerMainadapter.MainViewHolder> {
 
-    public interface OnItemLongClickListener {
-        boolean onItemLongClick(PriceItem item);
-    }
-
     private List<PriceItem> goldList = new ArrayList<>();
     private List<PriceItem> cryptoList = new ArrayList<>();
     private boolean isGold = true;
-    private OnItemLongClickListener onItemLongClickListener;
 
     private final NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.US);
-
-    public void setOnItemLongClickListener(OnItemLongClickListener listener) {
-        this.onItemLongClickListener = listener;
-    }
 
     @SuppressLint("NotifyDataSetChanged")
     public void setGoldList(List<PriceItem> list) {
@@ -75,6 +66,8 @@ public class RecyclerMainadapter extends RecyclerView.Adapter<RecyclerMainadapte
             binding.txtCurrencySymbol.setText(showSymbol ? symbol : "");
             binding.txtCurrencySymbol.setVisibility(showSymbol ? View.VISIBLE : View.GONE);
 
+            binding.txtUnit.setText(item.isPricedInUsDollars()
+                    ? R.string.price_currency_usd : R.string.price_currency_irt);
             // 2. قیمت (در صورت عددی بودن، به همراه کاما نمایش داده می‌شود)
             String rawPrice = item.getPrice();
             if (rawPrice != null && !rawPrice.isEmpty()) {
@@ -102,8 +95,7 @@ public class RecyclerMainadapter extends RecyclerView.Adapter<RecyclerMainadapte
             }
 
             // 5. انتخاب آیکون مناسب
-            int iconResId = getItemIcon(item);
-            binding.iconimg.setImageResource(iconResId);
+            binding.iconimg.setImageResource(PriceWidgetProvider.getItemIcon(item));
         }
     }
 
@@ -121,12 +113,8 @@ public class RecyclerMainadapter extends RecyclerView.Adapter<RecyclerMainadapte
         holder.setData(item);
 
         holder.itemView.setOnLongClickListener(v -> {
-            if (onItemLongClickListener != null) {
-                return onItemLongClickListener.onItemLongClick(item);
-            } else {
-                showPinWidgetBottomSheet(v.getContext(), item);
-                return true;
-            }
+            showPinWidgetBottomSheet(v.getContext(), item);
+            return true;
         });
     }
 
@@ -135,23 +123,18 @@ public class RecyclerMainadapter extends RecyclerView.Adapter<RecyclerMainadapte
         return isGold ? goldList.size() : cryptoList.size();
     }
 
-    private int getItemIcon(PriceItem item) {
-        return PriceWidgetProvider.getItemIcon(item);
-    }
-
     @SuppressLint("SetTextI18n")
-    public static void showPinWidgetBottomSheet(Context context, PriceItem item) {
+    private static void showPinWidgetBottomSheet(Context context, PriceItem item) {
         if (context == null || item == null) return;
 
         BottomSheetDialog dialog = new BottomSheetDialog(context, R.style.DarkBottomSheetDialogTheme);
-        View view = LayoutInflater.from(context).inflate(R.layout.dialog_pin_widget_option, null);
-        dialog.setContentView(view);
+        dialog.setContentView(R.layout.dialog_pin_widget_option);
 
-        ImageView imgIcon = view.findViewById(R.id.dialog_item_icon);
-        TextView txtName = view.findViewById(R.id.dialog_item_name);
-        TextView txtPrice = view.findViewById(R.id.dialog_item_price);
-        TextView txtPercent = view.findViewById(R.id.dialog_item_percent);
-        View btnAdd = view.findViewById(R.id.btn_add_to_home);
+        ImageView imgIcon = dialog.findViewById(R.id.dialog_item_icon);
+        TextView txtName = dialog.findViewById(R.id.dialog_item_name);
+        TextView txtPrice = dialog.findViewById(R.id.dialog_item_price);
+        TextView txtPercent = dialog.findViewById(R.id.dialog_item_percent);
+        View btnAdd = dialog.findViewById(R.id.btn_add_to_home);
 
         String name = item.getName();
         if (name == null || name.isEmpty()) {
@@ -170,8 +153,8 @@ public class RecyclerMainadapter extends RecyclerView.Adapter<RecyclerMainadapte
                 formattedPrice = rawPrice;
             }
         }
-        String unit = (!item.getUnit().equals("دلار")) ? unit = "دلار" : "تومان";
-        txtPrice.setText(formattedPrice + " " + unit);
+        int unit = item.isPricedInUsDollars() ? R.string.price_currency_usd : R.string.price_currency_irt;
+        txtPrice.setText(context.getString(R.string.price_with_currency, formattedPrice, context.getString(unit)));
         double changePercent = item.getChangePercent();
         if (changePercent > 0) {
             txtPercent.setText(String.format(Locale.US, "+%.2f%% ▲", changePercent));

@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="splash_gold">#D5A06D</color>
-    <color name="date_color">#049BBD</color>
     <color name="back_blue">#141a1c</color>
     <color name="back_gray">#808080</color>
 

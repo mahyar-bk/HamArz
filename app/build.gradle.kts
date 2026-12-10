@@ -35,17 +35,14 @@ android {
 }
 
 dependencies {
-    implementation(libs.activity.ktx)
+    implementation(libs.activity)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
-    implementation(libs.lifecycle.runtime.ktx)
-    implementation(libs.collection)
     implementation(libs.recyclerview)
     testImplementation(libs.junit)
-    androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
-    implementation("com.squareup.retrofit2:retrofit:2.9.0")
-    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
-    implementation("com.google.protobuf:protobuf-javalite:3.25.5")
+    implementation(libs.retrofit)
+    implementation(libs.gson)
+    implementation(libs.protobuf.javalite)
 }
