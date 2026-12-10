@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="155dp"
+    android:layout_margin="6dp"
+    android:background="@drawable/bg_item_card"
+    android:layoutDirection="ltr"
+    android:padding="12dp">
+
+    <!-- آیکون سکه یا پرچم در بالا-راست -->
+    <ImageView
+        android:id="@+id/iconimg"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/gold" />
+
+    <!-- نام طلا یا ارز چسبیده به سمت چپِ آیکون -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:gravity="end"
+        android:orientation="vertical"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintBottom_toBottomOf="@id/iconimg"
+        app:layout_constraintEnd_toStartOf="@id/iconimg"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/iconimg">
+
+        <TextView
+            android:id="@+id/TxtGold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="@string/gold18"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtCurrencySymbol"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="#B0BEC5"
+            android:textDirection="ltr"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+    <!-- کلمه تومان (TextView جداگانه در سمت چپ) -->
+    <TextView
+        android:id="@+id/txtUnit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
+        android:text="تومان"
+        android:textColor="#B0BEC5"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toTopOf="@+id/txtPercent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- عدد قیمت چسبیده به سمت راستِ کلمه تومان -->
+    <TextView
+        android:id="@+id/priceGold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:text="25,797,800"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:layout_constraintBaseline_toBaselineOf="@+id/txtUnit"
+        app:layout_constraintStart_toEndOf="@+id/txtUnit" />
+
+    <!-- درصد تغییر زیر قیمت در سمت چپ -->
+    <TextView
+        android:id="@+id/txtPercent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="+1.42% ▲"
+        android:textColor="#2ECC71"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
