@@ -234,23 +234,7 @@ public class PriceWidgetProvider extends AppWidgetProvider {
         String symbol = item.getSymbol() != null ? item.getSymbol().trim().toLowerCase(Locale.ROOT) : "";
         String name = item.getName() != null ? item.getName().toLowerCase() : "";
 
-        if (name.equals("دلار آمریکا")) {
-            return R.drawable.usa;
-        } else if (name.equals("یورو")) {
-            return R.drawable.euro;
-        } else if (name.equals("درهم امارات")) {
-            return R.drawable.uae;
-        } else if (name.equals("پوند انگلیس")) {
-            return R.drawable.uk;
-        }else if(name.equals("دلار کانادا")) {
-            return R.drawable.ca;
-        }else if(name.equals("لیر ترکیه")) {
-            return R.drawable.tr;
-        }else if(name.equals("ریال عمان")) {
-            return R.drawable.om;
-        }else if(name.equals("یوان چین")) {
-            return R.drawable.ch;
-        } else if (symbol.equals("trx") || name.equals("ترون")) {
+        if (symbol.equals("trx") || name.equals("ترون")) {
             return R.drawable.tron;
         } else if (symbol.equals("usdt") || name.equals("تتر")) {
             return R.drawable.usdt;
