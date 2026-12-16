@@ -85,7 +85,6 @@ public class MainActivity extends AppCompatActivity {
         PriceResponse cachedResponse = PriceCache.getResponse(this);
         if (cachedResponse != null) {
             displayPrices(cachedResponse);
-            PriceWidgetProvider.updateAllWidgets(this, cachedResponse);
         }
         getPricesData(false);
     }
@@ -204,7 +203,6 @@ public class MainActivity extends AppCompatActivity {
             public void onSuccess(PriceResponse response) {
                 if (isFinishing() || isDestroyed()) return;
                 displayPrices(response);
-                PriceWidgetProvider.updateAllWidgets(getApplicationContext(), response);
                 finishPriceRequest(true);
             }
 

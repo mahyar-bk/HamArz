@@ -13,5 +13,4 @@
     <string name="refresh_error">خطا در به‌روزرسانی قیمت‌ها</string>
     <string name="price_currency_usd">دلار</string>
     <string name="price_currency_irt">تومان</string>
-    <string name="price_with_currency">%1$s %2$s</string>
 </resources>

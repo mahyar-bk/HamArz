@@ -9,7 +9,6 @@ public class PriceItem {
     private String price = "";
     private String currency = "";
     private double changePercent = 0.0;
-    private String updatedAt = "";
 
     public PriceItem() {}
 
@@ -33,10 +32,6 @@ public class PriceItem {
         return changePercent;
     }
 
-    public String getUpdatedAt() {
-        return updatedAt;
-    }
-
     static PriceItem parseFrom(CodedInputStream input) throws IOException {
         PriceItem item = new PriceItem();
         while (true) {
@@ -57,9 +52,6 @@ public class PriceItem {
                     break;
                 case 49: // 6 << 3 | 1
                     item.changePercent = input.readDouble();
-                    break;
-                case 58: // 7 << 3 | 2
-                    item.updatedAt = input.readString();
                     break;
                 default:
                     input.skipField(tag);
