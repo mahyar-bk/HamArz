@@ -1,7 +1,5 @@
 package com.example.hamarz.remote;
 
-import android.content.Context;
-
 import androidx.annotation.NonNull;
 
 import com.example.hamarz.remote.Prices.PriceResponse;
@@ -25,14 +23,13 @@ public class ApiRepository {
         return instance;
     }
 
-    public Call<PriceResponse> getData(Context context, Request callback) {
+    public Call<PriceResponse> getData(Request callback) {
         Call<PriceResponse> request = apiService.getData();
         request.enqueue(new Callback<PriceResponse>() {
             @Override
             public void onResponse(@NonNull Call<PriceResponse> call, @NonNull Response<PriceResponse> response) {
                 PriceResponse prices = response.body();
                 if (!call.isCanceled() && response.isSuccessful() && prices != null && prices.hasPrices()) {
-                    PriceCache.saveResponse(context, prices);
                     callback.onSuccess(prices);
                 } else {
                     callback.onFailure();

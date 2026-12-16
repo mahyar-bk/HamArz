@@ -20,7 +20,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.hamarz.databinding.ActivityMainBinding;
 import com.example.hamarz.remote.ApiRepository;
-import com.example.hamarz.remote.PriceCache;
 import com.example.hamarz.remote.Prices.PriceItem;
 import com.example.hamarz.remote.Prices.PriceResponse;
 import com.example.hamarz.remote.Request;
@@ -82,10 +81,6 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        PriceResponse cachedResponse = PriceCache.getResponse(this);
-        if (cachedResponse != null) {
-            displayPrices(cachedResponse);
-        }
         getPricesData(false);
     }
 
@@ -198,7 +193,7 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        priceRequest = ApiRepository.getInstance().getData(getApplicationContext(), new Request() {
+        priceRequest = ApiRepository.getInstance().getData(new Request() {
             @Override
             public void onSuccess(PriceResponse response) {
                 if (isFinishing() || isDestroyed()) return;

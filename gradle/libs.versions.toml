@@ -9,7 +9,6 @@ constraintlayout = "2.1.4"
 recyclerview = "1.4.0"
 
 retrofit = "2.9.0"
-gson = "2.8.5"
 protobuf = "3.25.5"
 
 [libraries]
@@ -22,7 +21,6 @@ constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayo
 recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }
 
 retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
-gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
 protobuf-javalite = { group = "com.google.protobuf", name = "protobuf-javalite", version.ref = "protobuf" }
 
 [plugins]

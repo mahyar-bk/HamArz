@@ -1,7 +1,6 @@
 package com.example.hamarz;
 
 import com.example.hamarz.remote.Prices.PriceResponse;
-import com.google.gson.Gson;
 import com.google.protobuf.CodedOutputStream;
 
 import org.junit.Test;
@@ -43,15 +42,6 @@ public class PriceResponseTest {
     @Test(expected = IOException.class)
     public void truncatedProtobufFailsInsteadOfReturningPrices() throws IOException {
         PriceResponse.parseFrom(new ByteArrayInputStream(new byte[]{34, 5, 10, 4, 't'}));
-    }
-
-    @Test
-    public void legacyCacheStillReadsCurrencyWhenMeasurementUnitIsPresent() {
-        String json = "{\"goldItems\":[{\"symbol\":\"ounce\",\"currency\":\"USD\",\"unit\":\"ounce\"}]}";
-        PriceResponse prices = new Gson().fromJson(json, PriceResponse.class);
-
-        assertTrue(prices.hasPrices());
-        assertTrue(prices.getGoldItems().get(0).isPricedInUsDollars());
     }
 
     private byte[] encodeItem(String symbol, String currency, String unit) throws IOException {
