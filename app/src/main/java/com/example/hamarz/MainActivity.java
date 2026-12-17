@@ -1,14 +1,10 @@
 package com.example.hamarz;
 
-import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.os.Bundle;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -16,7 +12,6 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.hamarz.databinding.ActivityMainBinding;
 import com.example.hamarz.remote.ApiRepository;
@@ -65,8 +60,6 @@ public class MainActivity extends AppCompatActivity {
         binding.recyclerView.setLayoutManager(gridLayoutManager);
         binding.recyclerView.setAdapter(adapter);
 
-        setupSwipeGesture();
-
         binding.btnRefresh.setOnClickListener(v -> {
             v.animate().rotationBy(360f).setDuration(600).start();
 
@@ -104,52 +97,6 @@ public class MainActivity extends AppCompatActivity {
             binding.txtGold.setTextColor(Color.parseColor("#808080"));
             adapter.setCryptoList(cryptoList);
         }
-    }
-
-    @SuppressLint("ClickableViewAccessibility")
-    private void setupSwipeGesture() {
-        GestureDetector gestureDetector = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
-            private static final int SWIPE_THRESHOLD = 80;
-            private static final int SWIPE_VELOCITY_THRESHOLD = 80;
-
-            @Override
-            public boolean onFling(MotionEvent e1, MotionEvent e2, float velocityX, float velocityY) {
-                if (e1 == null || e2 == null) return false;
-                float diffX = e2.getX() - e1.getX();
-                float diffY = e2.getY() - e1.getY();
-
-                if (Math.abs(diffX) > Math.abs(diffY) &&
-                        Math.abs(diffX) > SWIPE_THRESHOLD &&
-                        Math.abs(velocityX) > SWIPE_VELOCITY_THRESHOLD) {
-                    if (diffX < 0) {
-                        selectGoldTab();
-                    } else {
-                        selectArzTab();
-                    }
-                    return true;
-                }
-                return false;
-            }
-        });
-
-        binding.recyclerView.addOnItemTouchListener(new RecyclerView.OnItemTouchListener() {
-            @Override
-            public boolean onInterceptTouchEvent(@NonNull RecyclerView rv, @NonNull MotionEvent e) {
-                gestureDetector.onTouchEvent(e);
-                return false;
-            }
-
-            @Override
-            public void onTouchEvent(@NonNull RecyclerView rv, @NonNull MotionEvent e) {
-                gestureDetector.onTouchEvent(e);
-            }
-
-            @Override
-            public void onRequestDisallowInterceptTouchEvent(boolean disallowIntercept) {
-            }
-        });
-
-        binding.main.setOnTouchListener((v, event) -> gestureDetector.onTouchEvent(event));
     }
 
     private void displayPrices(PriceResponse response) {
